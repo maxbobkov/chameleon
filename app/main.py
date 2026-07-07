@@ -71,7 +71,7 @@ def create_app(config: AppConfig | None = None) -> FastAPI:
         if not any(candidate in accepted for candidate in candidates):
             raise anthropic_error(401, "authentication_error", "Invalid client API key")
 
-    @app.get("/")
+    @app.api_route("/", methods=["GET", "HEAD"])
     async def root() -> dict[str, str]:
         return {"app": "claude-model-proxy", "version": "0.2.0"}
 
