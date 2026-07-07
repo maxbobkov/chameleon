@@ -16,4 +16,4 @@ ENV CONFIG_PATH=/app/config.yml
 
 EXPOSE 8080
 
-CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8080"]
+CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8080", "--log-config", "app/uvicorn_log_config.json"]
