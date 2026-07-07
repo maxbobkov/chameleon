@@ -1,0 +1,32 @@
+server:
+  host: 0.0.0.0
+  port: 8080
+  log_level: info
+
+auth:
+  client_api_keys_env: CLIENT_API_KEYS
+
+upstream:
+  type: openai_chat
+  base_url: https://rus-gpt.com/api/v1
+  api_key_env: UPSTREAM_API_KEY
+  timeout_seconds: 120
+  headers: {}
+
+models:
+  anthropic/claude-haiku-4.5:
+    upstream_model: qwen/qwen3-30b-a3b-instruct-2507
+  anthropic/claude-sonnet-4.6:
+    upstream_model: anthropic/claude-sonnet-4.6
+  anthropic/claude-fable-5:
+    upstream_model: z-ai/glm-5.2
+  anthropic/claude-opus-4.8:
+    upstream_model: anthropic/claude-opus-4.6
+  anthropic/claude-sonnet-5:
+    upstream_model: qwen/qwen3-30b-a3b-instruct-2507
+
+defaults:
+  max_tokens: 4096
+  unsupported_fields: ignore
+  system_prompt_mode: user_message
+  tool_call_mode: forward
